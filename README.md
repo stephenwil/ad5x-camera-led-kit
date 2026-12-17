@@ -65,7 +65,7 @@ A **100% hardware-free, support-free** camera enclosure, adjustable 12 mm ball-j
 - **PCB width:** `10.1 mm` (shell cavity `10.6 mm`)
 - **Total length (incl. USB-C):** `28.6 mm` (cavity `28.2 mm`, leaving the USB-C shell slightly proud so an `11.8 mm` cable boot clears cleanly)
 - **Thickness (back of PCB to lens tip):** `6.6 mm` (cavity depth `6.8 mm`)
-- **Thickness (back of PCB to USB-C top):** `4.2 mm` (supported internally by a printed boss so the PCB cannot tilt)
+- **Thickness (back of PCB to USB-C top):** `4.2 mm` (the cavity floor is left clear under the USB-C; the sliding lid holds the PCB flat)
 - **Lens aperture:** `7.8 mm` inner stop with a 45° front chamfer widening to `10.0 mm` (no vignetting)
 
 ### STL Files (`camera-mount/stl/`)

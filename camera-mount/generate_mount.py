@@ -375,7 +375,7 @@ def build_camera_shell():
       - Total length incl USB-C = 28.6 mm -> cavity Y = 1.8..30.0 (28.2 mm)
         (0.4 mm of metal USB-C sits flush/proud at open end so 11.8 mm cable plug clears!)
       - Back of PCB to lens tip = 6.6 mm -> cavity depth Z = 1.6..8.4 (6.8 mm)
-      - Back of PCB to USB-C top = 4.2 mm -> USB-C support boss Z = 1.6..3.9 (leaves 4.5 mm for 4.2 mm)
+      - Back of PCB to USB-C top = 4.2 mm -> clear floor under the USB-C (no boss)
       - Lens aperture: centered at X=0, Y=1.8+4.4=6.2 mm;
         inner dia = 7.8 mm (positive stop on 9.5 mm lens rim),
         45° outer chamfer widens to 10.2 mm at Z=0 (zero 65° FOV vignetting!)
@@ -514,10 +514,10 @@ def build_camera_shell():
     # Goes full height Z = z_front .. z_top so the sliding lid has a solid stop!
     add_box(m, -cav_hw, cav_hw, 0.0, y_end, z_front, z_top)
 
-    # 4) Internal USB-C support pad on front bezel (backs up the metal USB-C port so PCB can't tilt!)
-    # Back of PCB = 8.4, USB-C top = 8.4 - 4.2 = 4.2 -> boss top at Z = 3.9 (0.3 mm clearance)
-    # Located at USB-C end Y = 22.0 .. 29.0, X = -3.2 .. +3.2
-    add_box(m, -3.2, 3.2, 22.0, 29.0, z_front, 3.9)
+    # No internal boss at the USB-C end: an earlier support pad here fouled the
+    # USB-C receptacle and tilted the PCB. The cavity floor is clear from the
+    # lens wall to the open end; the sliding lid holds the back of the PCB flat
+    # at Z = 8.4 and the lens rim sits on the bezel, so the board stays level.
 
     return m
 
