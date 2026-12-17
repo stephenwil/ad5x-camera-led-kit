@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 870" width="740" height="870">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer background -->
+  <rect x="0" y="0" width="740" height="870" rx="14" fill="#0f1117"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="sans" fill="#f3f4f6" font-size="18" font-weight="700">FlashForge AD5X — 24V LED JST-XH Polarity &amp; Wiring Guide</text>
+  <text x="24" y="54" class="sans" fill="#9ca3af" font-size="12">Yellow 2-pin JST-XH (2.54 mm) LED port above the white 4-pin PLA FAN socket behind the rear cover</text>
+
+  <!-- ==================== CARD 1 ==================== -->
+  <rect x="16" y="70" width="708" height="314" rx="10" fill="#181b22" stroke="#2c3240" stroke-width="1.2"/>
+  <circle cx="38" cy="94" r="11" fill="#262c38" stroke="#374151" stroke-width="1"/>
+  <text x="38" y="98" class="sans" fill="#f3f4f6" font-size="11" font-weight="700" text-anchor="middle">1</text>
+  <text x="58" y="98" class="sans" fill="#f3f4f6" font-size="14" font-weight="700">Match the PCB + / - Silkscreen (Don't Trust Pigtail Wire Colors)</text>
+  <text x="30" y="118" class="sans" fill="#9ca3af" font-size="11.5">Generic pre-wired JST-XH pigtails are commonly reversed relative to the AD5X mainboard LED header.</text>
+
+  <!-- Subbox 1A: BAD -->
+  <rect x="30" y="130" width="334" height="196" rx="8" fill="#2a161b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="42" y="149" class="sans" fill="#f87171" font-size="11" font-weight="700">COMMON TRAP — REVERSED PIGTAIL</text>
+  <g transform="translate(36, 154)">
+    <rect x="6" y="4" width="126" height="158" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="16" y="22" class="mono" fill="#a7f3d0" font-size="10" font-weight="700">AD5X MAINBOARD</text>
+    <text x="64" y="44" class="mono" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">LED</text>
+    <text x="18" y="72" class="mono" fill="#fca5a5" font-size="17" font-weight="800">+</text>
+    <text x="18" y="108" class="mono" fill="#e2e8f0" font-size="17" font-weight="800">-</text>
+    <rect x="36" y="51" width="56" height="68" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+    <rect x="84" y="71" width="10" height="28" fill="#164e36"/>
+    <circle cx="58" cy="68" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+    <circle cx="58" cy="102" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+    <rect x="36" y="131" width="56" height="22" rx="3" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+    <text x="64" y="145" class="mono" fill="#374151" font-size="8.5" font-weight="700" text-anchor="middle">PLA FAN</text>
+
+    <rect x="144" y="72" width="10" height="26" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+    <rect x="152" y="55" width="52" height="60" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="178" y="89" class="mono" fill="#374151" font-size="9" font-weight="700" text-anchor="middle">XH-2P</text>
+
+    <line x1="65" y1="68" x2="152" y2="68" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="65" y1="102" x2="152" y2="102" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <line x1="204" y1="68" x2="310" y2="68" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+    <line x1="204" y1="68" x2="310" y2="68" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <line x1="204" y1="102" x2="310" y2="102" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+
+    <text x="210" y="56" class="sans" fill="#fca5a5" font-size="10.5" font-weight="700">Black on +24V!</text>
+    <text x="210" y="123" class="sans" fill="#fca5a5" font-size="10.5" font-weight="700">Red on GND (-)!</text>
+  </g>
+
+  <!-- Subbox 1B: GOOD -->
+  <rect x="376" y="130" width="334" height="196" rx="8" fill="#14291e" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="388" y="149" class="sans" fill="#4ade80" font-size="11" font-weight="700">CORRECT — MATCHES PCB MARKINGS</text>
+  <g transform="translate(382, 154)">
+    <rect x="6" y="4" width="126" height="158" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="16" y="22" class="mono" fill="#a7f3d0" font-size="10" font-weight="700">AD5X MAINBOARD</text>
+    <text x="64" y="44" class="mono" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">LED</text>
+    <text x="18" y="72" class="mono" fill="#86efac" font-size="17" font-weight="800">+</text>
+    <text x="18" y="108" class="mono" fill="#e2e8f0" font-size="17" font-weight="800">-</text>
+    <rect x="36" y="51" width="56" height="68" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+    <rect x="84" y="71" width="10" height="28" fill="#164e36"/>
+    <circle cx="58" cy="68" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+    <circle cx="58" cy="102" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+    <rect x="36" y="131" width="56" height="22" rx="3" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+    <text x="64" y="145" class="mono" fill="#374151" font-size="8.5" font-weight="700" text-anchor="middle">PLA FAN</text>
+
+    <rect x="144" y="72" width="10" height="26" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+    <rect x="152" y="55" width="52" height="60" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="178" y="89" class="mono" fill="#374151" font-size="9" font-weight="700" text-anchor="middle">XH-2P</text>
+
+    <line x1="65" y1="68" x2="152" y2="68" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="65" y1="102" x2="152" y2="102" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <line x1="204" y1="68" x2="310" y2="68" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+    <line x1="204" y1="102" x2="310" y2="102" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+    <line x1="204" y1="102" x2="310" y2="102" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+    <text x="210" y="56" class="sans" fill="#86efac" font-size="10.5" font-weight="700">Red → +24V</text>
+    <text x="210" y="123" class="sans" fill="#86efac" font-size="10.5" font-weight="700">Black → GND (-)</text>
+  </g>
+
+  <!-- Warning callout -->
+  <rect x="30" y="336" width="680" height="36" rx="7" fill="#2c2212" stroke="#f59e0b" stroke-width="1"/>
+  <text x="42" y="352" class="sans" fill="#fbbf24" font-size="11.5" font-weight="700">Rule of thumb:</text>
+  <text x="130" y="352" class="sans" fill="#e5e7eb" font-size="11.5">With power off, dry-fit the keyed white plug into the yellow LED socket and trace which pin</text>
+  <text x="42" y="366" class="sans" fill="#e5e7eb" font-size="11.5">aligns with the PCB's + silkscreen. That lead is +24V DC regardless of its wire insulation color.</text>
+
+  <!-- ==================== CARD 2 ==================== -->
+  <rect x="16" y="396" width="708" height="206" rx="10" fill="#181b22" stroke="#2c3240" stroke-width="1.2"/>
+  <circle cx="38" cy="420" r="11" fill="#262c38" stroke="#374151" stroke-width="1"/>
+  <text x="38" y="424" class="sans" fill="#f3f4f6" font-size="11" font-weight="700" text-anchor="middle">2</text>
+  <text x="58" y="424" class="sans" fill="#f3f4f6" font-size="14" font-weight="700">How to Swap Red &amp; Black in the JST-XH Plug (No Crimper Needed)</text>
+  <text x="30" y="444" class="sans" fill="#9ca3af" font-size="11.5">Flip the white plastic plug over to the side with the two small square windows showing the metal crimp pins:</text>
+
+  <g transform="translate(30, 456)">
+    <!-- Step A -->
+    <rect x="0" y="0" width="218" height="132" rx="8" fill="#222733" stroke="#374151" stroke-width="1"/>
+    <text x="12" y="20" class="sans" fill="#e5e7eb" font-size="11.5" font-weight="700">A. Gently lift plastic tab</text>
+    <rect x="24" y="40" width="76" height="62" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+    <rect x="44" y="48" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+    <rect x="48" y="51" width="24" height="11" rx="1" fill="#94a3b8"/>
+    <rect x="44" y="48" width="9" height="17" rx="1" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
+    <rect x="44" y="77" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+    <rect x="48" y="80" width="24" height="11" rx="1" fill="#94a3b8"/>
+    <rect x="44" y="77" width="9" height="17" rx="1" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+    <line x1="100" y1="56" x2="200" y2="56" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+    <line x1="100" y1="56" x2="200" y2="56" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <line x1="100" y1="86" x2="200" y2="86" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+    <line x1="18" y1="29" x2="47" y2="54" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="48" cy="55" r="3" fill="#38bdf8"/>
+    <text x="12" y="121" class="sans" fill="#9ca3af" font-size="10">Use a needle or craft knife tip</text>
+
+    <!-- Step B -->
+    <g transform="translate(231, 0)">
+      <rect x="0" y="0" width="218" height="132" rx="8" fill="#222733" stroke="#374151" stroke-width="1"/>
+      <text x="12" y="20" class="sans" fill="#e5e7eb" font-size="11.5" font-weight="700">B. Slide both pins out &amp; swap</text>
+      <rect x="18" y="40" width="60" height="62" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+      <rect x="34" y="48" width="26" height="17" rx="2" fill="#4b5563"/>
+      <rect x="34" y="77" width="26" height="17" rx="2" fill="#4b5563"/>
+      <rect x="110" y="51" width="22" height="10" rx="1.5" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+      <line x1="132" y1="56" x2="202" y2="56" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+      <line x1="132" y1="56" x2="202" y2="56" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <rect x="110" y="81" width="22" height="10" rx="1.5" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+      <line x1="132" y1="86" x2="202" y2="86" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 96 52 C 87 63, 87 80, 96 90" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="96,93 91,85 99,86" fill="#fbbf24"/>
+      <polygon points="96,49 91,57 99,56" fill="#fbbf24"/>
+      <text x="12" y="121" class="sans" fill="#9ca3af" font-size="10">Pull wire gently while tab is lifted</text>
+    </g>
+
+    <!-- Step C -->
+    <g transform="translate(462, 0)">
+      <rect x="0" y="0" width="218" height="132" rx="8" fill="#14291e" stroke="#22c55e" stroke-width="1"/>
+      <text x="12" y="20" class="sans" fill="#86efac" font-size="11.5" font-weight="700">C. Push back in until click</text>
+      <rect x="24" y="40" width="76" height="62" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+      <rect x="44" y="48" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+      <rect x="48" y="51" width="24" height="11" rx="1" fill="#94a3b8"/>
+      <rect x="44" y="77" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+      <rect x="48" y="80" width="24" height="11" rx="1" fill="#94a3b8"/>
+      <line x1="100" y1="56" x2="200" y2="56" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+      <line x1="100" y1="86" x2="200" y2="86" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+      <line x1="100" y1="86" x2="200" y2="86" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <text x="150" y="45" class="sans" fill="#86efac" font-size="10.5" font-weight="700">+24V</text>
+      <text x="150" y="105" class="sans" fill="#e5e7eb" font-size="10.5" font-weight="700">GND (-)</text>
+      <text x="12" y="121" class="sans" fill="#9ca3af" font-size="10">Tug lightly to confirm pins lock</text>
+    </g>
+  </g>
+
+  <!-- ==================== CARD 3 ==================== -->
+  <rect x="16" y="614" width="708" height="240" rx="10" fill="#181b22" stroke="#2c3240" stroke-width="1.2"/>
+  <circle cx="38" cy="638" r="11" fill="#262c38" stroke="#374151" stroke-width="1"/>
+  <text x="38" y="642" class="sans" fill="#f3f4f6" font-size="11" font-weight="700" text-anchor="middle">3</text>
+  <text x="58" y="642" class="sans" fill="#f3f4f6" font-size="14" font-weight="700">Complete Wiring to Your 24V COB LED Strip (80 cm – 1 m, 22 AWG)</text>
+
+  <g transform="translate(30, 654)">
+    <rect x="0" y="8" width="132" height="88" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="66" y="24" class="mono" fill="#a7f3d0" font-size="10" font-weight="700" text-anchor="middle">AD5X LED PORT</text>
+    <rect x="36" y="32" width="96" height="50" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+    <text x="16" y="51" class="mono" fill="#86efac" font-size="15" font-weight="800">+</text>
+    <text x="16" y="73" class="mono" fill="#e2e8f0" font-size="15" font-weight="800">-</text>
+    <circle cx="70" cy="45" r="4" fill="#e2e8f0" stroke="#475569"/>
+    <circle cx="70" cy="67" r="4" fill="#e2e8f0" stroke="#475569"/>
+
+    <rect x="120" y="34" width="54" height="46" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="147" y="61" class="mono" fill="#374151" font-size="9" font-weight="700" text-anchor="middle">JST-XH</text>
+
+    <rect x="404" y="20" width="276" height="72" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="412" y="38" width="22" height="14" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+    <rect x="412" y="60" width="22" height="14" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+
+    <line x1="174" y1="45" x2="421" y2="45" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+    <line x1="174" y1="67" x2="421" y2="67" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+    <line x1="174" y1="67" x2="421" y2="67" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="422" cy="45" r="3.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+    <circle cx="422" cy="67" r="3.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+
+    <rect x="236" y="22" width="104" height="17" rx="4" fill="#991b1b"/>
+    <text x="288" y="34" class="mono" fill="#fef2f2" font-size="10" font-weight="700" text-anchor="middle">+24V DC (RED)</text>
+    <rect x="236" y="75" width="104" height="17" rx="4" fill="#1f2937" stroke="#6b7280" stroke-width="0.8"/>
+    <text x="288" y="87" class="mono" fill="#f3f4f6" font-size="10" font-weight="700" text-anchor="middle">GND - (BLK)</text>
+
+    <text x="441" y="49" class="mono" fill="#dc2626" font-size="11" font-weight="800">+24V</text>
+    <text x="441" y="71" class="mono" fill="#334155" font-size="11" font-weight="800">GND (-)</text>
+    <rect x="498" y="38" width="170" height="36" rx="4" fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
+    <text x="583" y="60" class="mono" fill="#713f12" font-size="11" font-weight="700" text-anchor="middle">24V COB LED STRIP</text>
+  </g>
+
+  <!-- Bottom 3 pills -->
+  <g transform="translate(30, 764)">
+    <rect x="0" y="0" width="218" height="74" rx="7" fill="#222733" stroke="#2c3240" stroke-width="1"/>
+    <text x="10" y="18" class="sans" fill="#f3f4f6" font-size="11" font-weight="700">Shortcut (no de-pinning)</text>
+    <text x="10" y="34" class="sans" fill="#9ca3af" font-size="10.2">If your pigtail is reversed, just wire its</text>
+    <text x="10" y="48" class="sans" fill="#9ca3af" font-size="10.2">black lead to strip +24V and red to -.</text>
+    <text x="10" y="63" class="mono" fill="#cbd5e1" font-size="9.5">Cable: 80cm–1m, 22–24 AWG</text>
+
+    <g transform="translate(231, 0)">
+      <rect x="0" y="0" width="218" height="74" rx="7" fill="#222733" stroke="#2c3240" stroke-width="1"/>
+      <text x="10" y="18" class="sans" fill="#f3f4f6" font-size="11" font-weight="700">Multimeter check</text>
+      <text x="10" y="34" class="sans" fill="#9ca3af" font-size="10.2">Power on → red on +, black on - reads</text>
+      <text x="10" y="48" class="sans" fill="#9ca3af" font-size="10.2">+24.0 V DC. Keep probes apart so</text>
+      <text x="10" y="62" class="sans" fill="#9ca3af" font-size="10.2">you don't short the header pins.</text>
+    </g>
+
+    <g transform="translate(462, 0)">
+      <rect x="0" y="0" width="218" height="74" rx="7" fill="#222733" stroke="#2c3240" stroke-width="1"/>
+      <text x="10" y="18" class="sans" fill="#f3f4f6" font-size="11" font-weight="700">Z-Mod PWM &amp; troubleshooting</text>
+      <text x="10" y="34" class="sans" fill="#9ca3af" font-size="10.2">Plain 24V LEDs stay dark if reversed</text>
+      <text x="10" y="48" class="sans" fill="#9ca3af" font-size="10.2">(power off &amp; flip wires). Z-Mod:</text>
+      <text x="10" y="63" class="mono" fill="#86efac" font-size="9.5">LED_ON / LED_OFF / LED S=50</text>
+    </g>
+  </g>
+</svg>

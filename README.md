@@ -1,0 +1,103 @@
+# FlashForge AD5X — 24V LED Wiring Guide & 3D-Printable USB Camera Mount Kit
+
+Reference guide and hardware files for adding:
+
+1. **24V chamber lighting** wired directly to the FlashForge AD5X mainboard `LED` header (including the JST-XH reversed-polarity guide, cable length/gauge specs, routing, and Z-Mod PWM control).
+2. **Support-free, screwless 3D-printable case, ball-joint mount, and cable management kit** for a compact Mini USB-C 720p UVC camera module (`ESP32-USB-720`).
+
+---
+
+## 1. 24V LED Strip Wiring & Polarity Guide
+
+![FlashForge AD5X 24V LED JST-XH Polarity Guide](wiring/ad5x-led-polarity-guide.svg)
+
+> Interactive/standalone HTML version: [`wiring/ad5x-led-polarity-guide.html`](wiring/ad5x-led-polarity-guide.html)
+
+### Mainboard Port & Electrical Specs
+
+| Spec | Value |
+| --- | --- |
+| **Port location** | Mainboard behind the rear cover — **yellow 2-pin socket labeled `LED`**, directly above the white 4-pin `PLA FAN` (`J16`) socket |
+| **Connector type** | **2-pin JST-XH (2.54 mm pitch)** female plug housing with male crimp pins |
+| **Voltage** | **24V DC** (use 24V LED strips/bars only — do **not** connect 5V or 12V strips without a buck converter) |
+| **Cable length** | **80 cm – 1 m** recommended (the OEM FlashForge AD5M/AD5X LED bar uses a ~72 cm lead; 1 m gives slack to open the rear cover cleanly) |
+| **Wire gauge** | **22 AWG** (or **24 AWG**) 2-core wire (typical 24V COB strip draws < 0.5 A) |
+
+### Polarity Warning (Pre-Wired JST-XH Pigtails)
+
+A **2-pin JST-XH (2.54 mm) pigtail** is a short pre-wired white plastic 2-pin plug with bare red/black leads on the other end.
+
+- **Common trap:** Off-the-shelf pre-wired red/black JST-XH pigtails are frequently **reversed** relative to the AD5X/AD5M mainboard — plugging straight in often puts **black on `+24V`** and **red on `GND (-)`**.
+- **Source of truth:** Always check the white **`+` and `-` markings printed directly on the PCB silkscreen** beside the yellow `LED` socket. With the printer powered off, dry-fit the keyed white plug (it only fits one way) and trace which wire aligns with `+`.
+- **How to swap the pins (no crimper needed):**
+  1. Flip the white JST-XH housing to the side with the **two small square windows** showing the metal crimp terminals.
+  2. Use a needle, pin, or craft-knife tip to gently lift one small plastic retaining tab slightly upward.
+  3. Pull the wire gently backward to slide the metal pin out, then repeat for the second pin.
+  4. Swap their positions and push both pins back in until they click into place; tug lightly to confirm they are locked.
+- **No-depinning shortcut:** Alternatively, leave the plug pinned as-is and wire whichever lead aligns with the PCB `+` marking to the LED strip's `+24V` solder pad and the other lead to `GND (-)`.
+- **Verification & safety:**
+  - With a multimeter set to DC volts and the printer powered on, probing `+` (red) and `-` (black) should read **`+24.0 V`** (keep probe tips apart to avoid shorting the header).
+  - Plain 24V COB/SMD LED strips behave like diodes: reversed polarity simply leaves the strip dark. Power off the printer and flip the two leads.
+
+### Cable Ordering & Routing Tips
+
+- Most generic 2-pin JST-XH pigtails are only **15–30 cm** long. Look for a **1 m pre-wired 2-pin JST-XH (2.54 mm)** cable, extend a short pigtail with ~80 cm of 22 AWG 2-core wire, or use a direct-fit **FlashForge AD5M/AD5X 24V LED bar** (ships with a ~72 cm lead and matched polarity).
+- **Frame routing path:** Mount the strip along the top front frame → route the lead down the **right front column** → along the **right metal beam** → through the **rear pass-through** into the mainboard bay behind the back cover.
+
+### Firmware Control
+
+- **Z-Mod / Mainsail (PWM dimming supported):**
+  - `LED_ON` — turn light on
+  - `LED_OFF` — turn light off
+  - `LED S=50` — set brightness from `0` to `100`%
+- **Stock firmware:** Turns on automatically at boot; toggleable over the network via Orca-Flashforge or Flash Maker.
+
+---
+
+## 2. 3D-Printable Mini USB-C Camera Case & Mount Kit
+
+![AD5X Camera Mount Kit Preview](camera-mount/preview.png)
+
+A **100% hardware-free, support-free** camera enclosure, adjustable 12 mm ball-joint double-sided-tape mount, cable winder, and cable clips designed for the FlashForge AD5X (open-frame or enclosed).
+
+### Target Camera Dimensions (`ESP32-USB-720` Mini USB-C 720p UVC Module)
+
+- **PCB width:** `10.1 mm` (shell cavity `10.6 mm`)
+- **Total length (incl. USB-C):** `28.6 mm` (cavity `28.2 mm`, leaving the USB-C shell slightly proud so an `11.8 mm` cable boot clears cleanly)
+- **Thickness (back of PCB to lens tip):** `6.6 mm` (cavity depth `6.8 mm`)
+- **Thickness (back of PCB to USB-C top):** `4.2 mm` (supported internally by a printed boss so the PCB cannot tilt)
+- **Lens aperture:** `7.8 mm` inner stop with a 45° front chamfer widening to `10.0 mm` (no vignetting)
+
+### STL Files (`camera-mount/stl/`)
+
+All meshes are verified **100% watertight / manifold** with zero overhangs steeper than 45°.
+
+| File | Part | Size (X × Y × Z) | Notes |
+| --- | --- | --- | --- |
+| [`01_camera_shell.stl`](camera-mount/stl/01_camera_shell.stl) | Camera Shell | `15.2 × 30.0 × 10.4 mm` | Prints face-down (lens hole on bed); 45° V-groove lid tracks |
+| [`02_lid_socket.stl`](camera-mount/stl/02_lid_socket.stl) | Sliding Lid + Ball Socket + Strain-Relief Tail | `16.6 × 40.0 × 13.2 mm` | Prints inner-face down; 4-petal tapered socket for 12 mm ball + zip-tie waist |
+| [`03_lock_ring.stl`](camera-mount/stl/03_lock_ring.stl) | Tapered Locking Collar | `22.3 × 22.3 × 7.2 mm` | Knurled 12-lobe collar wedges the 4 petals tight to lock camera angle |
+| [`04_tape_base_ball.stl`](camera-mount/stl/04_tape_base_ball.stl) | Double-Sided Tape Base + 12 mm Ball | `34.0 × 26.0 × 23.5 mm` | Flat bonding pad for VHB / double-sided tape |
+| [`05_cable_winder.stl`](camera-mount/stl/05_cable_winder.stl) | Stick-On Cable Winder | `62.0 × 22.0 × 18.0 mm` | Dual-bollard spool to tidy excess USB cable on the frame |
+| [`06_cable_clip.stl`](camera-mount/stl/06_cable_clip.stl) | Stick-On Cable Clip | `16.0 × 9.0 × 10.0 mm` | Prints on its side for strong C-clip spring arms (fits ~3.5–4.5 mm cable) |
+| [`ad5x_camera_kit_full_plate.stl`](camera-mount/stl/ad5x_camera_kit_full_plate.stl) | Complete Single Build Plate | `102.0 × 87.0 × 23.5 mm` | All parts above + 4× cable clips arranged with ≥ 6 mm spacing |
+
+### Printing & Assembly
+
+- **Material:** PETG or ASA recommended (especially if enclosed); PLA works for open-frame use.
+- **Settings:** `0.2 mm` layer height, `3–4` perimeters/walls, `20%` infill, **no supports**, **no brim needed** (optional small brim on `04_tape_base_ball.stl` if bed adhesion is marginal).
+- **Assembly:**
+  1. Drop the camera module lens-first into `01_camera_shell.stl` and slide `02_lid_socket.stl` in from the USB-C end until it seats.
+  2. Slip `03_lock_ring.stl` over the neck of `04_tape_base_ball.stl` **before** snapping the ball into the 4-petal socket.
+  3. Aim the camera, then slide the tapered collar up onto the petals to lock the angle.
+  4. Strap the USB cable to the lid's notched strain-relief tail with a small zip-tie or velcro strip, and route slack using the stick-on cable clips and winder.
+
+### Regenerating the STLs
+
+[`camera-mount/generate_mount.py`](camera-mount/generate_mount.py) is a pure-Python parametric generator with zero third-party dependencies:
+
+```bash
+python3 camera-mount/generate_mount.py
+```
+
+It rebuilds all 7 STL files in `camera-mount/stl/` and automatically verifies manifold watertightness and positive volume for every mesh.

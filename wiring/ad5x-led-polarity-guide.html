@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlashForge AD5X 24V LED JST-XH Polarity &amp; Wiring Guide</title>
+<style>
+  :root {
+    --background: #0f1117;
+    --foreground: #e5e7eb;
+    --muted-foreground: #9ca3af;
+    --card: #181b22;
+    --secondary: #222733;
+    --border: #2c3240;
+    --destructive: #f87171;
+    --destructive-surface: rgba(239, 68, 68, 0.08);
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --warning-surface: rgba(245, 158, 11, 0.09);
+    --radius: 10px;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --card: #ffffff;
+      --secondary: #f1f5f9;
+      --border: #cbd5e1;
+      --destructive: #dc2626;
+      --destructive-surface: rgba(220, 38, 38, 0.06);
+      --success: #16a34a;
+      --warning: #d97706;
+      --warning-surface: rgba(217, 119, 6, 0.08);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--background);
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 20px 16px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+  .page-header {
+    padding: 4px 2px 6px;
+  }
+  .page-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .page-header p {
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--secondary);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--foreground);
+  }
+  .sub {
+    color: var(--muted-foreground);
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .subbox {
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+  }
+  .subbox.bad {
+    border-color: var(--destructive);
+    background: var(--destructive-surface);
+  }
+  .subbox.good {
+    border-color: var(--success);
+    background: rgba(34, 197, 94, 0.08);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .bad .tag { color: var(--destructive); }
+  .good .tag { color: var(--success); }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+  .note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--warning);
+    background: var(--warning-surface);
+    font-size: 12px;
+    color: var(--foreground);
+  }
+  .note strong {
+    color: var(--warning);
+  }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .steps-row, .specs-grid { grid-template-columns: 1fr; }
+  }
+  .step-pill {
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+  .step-pill strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--foreground);
+  }
+  .step-pill span {
+    color: var(--muted-foreground);
+  }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="page-header">
+      <h1>FlashForge AD5X — 24V LED JST-XH Polarity &amp; Wiring Guide</h1>
+      <p>Wiring a 24V COB LED strip to the AD5X mainboard yellow 2-pin JST-XH (2.54 mm) <span class="mono">LED</span> port.</p>
+    </div>
+
+    <!-- CARD 1: PCB Silkscreen vs Pigtail Polarity -->
+    <div class="card">
+      <div class="card-head">
+        <span class="badge">1</span>
+        <span class="card-title">Match the PCB <span class="mono">+</span> / <span class="mono">-</span> Silkscreen (Don't Trust Pigtail Wire Colors)</span>
+      </div>
+      <div class="sub">
+        Behind the rear cover on the AD5X mainboard, locate the <strong>yellow 2-pin JST-XH socket labeled <span class="mono">LED</span></strong> (directly above the white 4-pin <span class="mono">PLA FAN</span> socket). Check the <span class="mono">+</span> and <span class="mono">-</span> markings printed on the PCB next to it.
+      </div>
+
+      <div class="two-col">
+        <!-- WRONG: Typical off-the-shelf reversed pigtail -->
+        <div class="subbox bad">
+          <div class="tag">COMMON TRAP — REVERSED PIGTAIL</div>
+          <svg viewBox="0 0 306 184" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="128" height="164" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
+            <text x="18" y="28" fill="#a7f3d0" font-size="10" font-weight="700" font-family="monospace">AD5X MAINBOARD</text>
+
+            <text x="66" y="51" fill="#ffffff" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">LED</text>
+            <text x="20" y="80" fill="#fca5a5" font-size="17" font-weight="800" font-family="monospace">+</text>
+            <text x="20" y="116" fill="#e2e8f0" font-size="17" font-weight="800" font-family="monospace">-</text>
+
+            <rect x="38" y="58" width="56" height="70" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+            <rect x="86" y="79" width="10" height="28" fill="#164e36"/>
+            <circle cx="60" cy="76" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+            <circle cx="60" cy="110" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+
+            <rect x="38" y="140" width="56" height="22" rx="3" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+            <text x="66" y="154" fill="#374151" font-size="8.5" font-weight="700" font-family="monospace" text-anchor="middle">PLA FAN</text>
+
+            <rect x="146" y="80" width="10" height="26" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+            <rect x="154" y="63" width="52" height="60" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+            <text x="180" y="97" fill="#374151" font-size="9" font-weight="700" font-family="monospace" text-anchor="middle">XH-2P</text>
+
+            <line x1="67" y1="76" x2="154" y2="76" stroke="var(--destructive, #ef4444)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="67" y1="110" x2="154" y2="110" stroke="var(--destructive, #ef4444)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+            <line x1="206" y1="76" x2="292" y2="76" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+            <line x1="206" y1="76" x2="292" y2="76" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+            <line x1="206" y1="110" x2="292" y2="110" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+
+            <text x="212" y="64" fill="var(--destructive, #ef4444)" font-size="10" font-weight="700">Black on +24V!</text>
+            <text x="212" y="131" fill="var(--destructive, #ef4444)" font-size="10" font-weight="700">Red on GND (-)!</text>
+          </svg>
+        </div>
+
+        <!-- CORRECT: Red on +, Black on - -->
+        <div class="subbox good">
+          <div class="tag">CORRECT — MATCHES PCB MARKINGS</div>
+          <svg viewBox="0 0 306 184" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="128" height="164" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
+            <text x="18" y="28" fill="#a7f3d0" font-size="10" font-weight="700" font-family="monospace">AD5X MAINBOARD</text>
+
+            <text x="66" y="51" fill="#ffffff" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">LED</text>
+            <text x="20" y="80" fill="#86efac" font-size="17" font-weight="800" font-family="monospace">+</text>
+            <text x="20" y="116" fill="#e2e8f0" font-size="17" font-weight="800" font-family="monospace">-</text>
+
+            <rect x="38" y="58" width="56" height="70" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+            <rect x="86" y="79" width="10" height="28" fill="#164e36"/>
+            <circle cx="60" cy="76" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+            <circle cx="60" cy="110" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+
+            <rect x="38" y="140" width="56" height="22" rx="3" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+            <text x="66" y="154" fill="#374151" font-size="8.5" font-weight="700" font-family="monospace" text-anchor="middle">PLA FAN</text>
+
+            <rect x="146" y="80" width="10" height="26" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+            <rect x="154" y="63" width="52" height="60" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+            <text x="180" y="97" fill="#374151" font-size="9" font-weight="700" font-family="monospace" text-anchor="middle">XH-2P</text>
+
+            <line x1="67" y1="76" x2="154" y2="76" stroke="var(--success, #22c55e)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="67" y1="110" x2="154" y2="110" stroke="var(--success, #22c55e)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+            <line x1="206" y1="76" x2="292" y2="76" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+            <line x1="206" y1="110" x2="292" y2="110" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+            <line x1="206" y1="110" x2="292" y2="110" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+            <text x="212" y="64" fill="var(--success, #22c55e)" font-size="10" font-weight="700">Red → +24V</text>
+            <text x="212" y="131" fill="var(--success, #22c55e)" font-size="10" font-weight="700">Black → GND (-)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Always verify on your board:</strong> With the printer off, dry-fit the white plug into the yellow <span class="mono">LED</span> socket (the plastic key only lets it fit one way) and follow which wire lines up with the PCB's <strong><span class="mono">+</span></strong> silkscreen. That pin is <strong>+24V</strong> regardless of wire color.
+      </div>
+    </div>
+
+    <!-- CARD 2: How to de-pin and swap the JST-XH connector -->
+    <div class="card">
+      <div class="card-head">
+        <span class="badge">2</span>
+        <span class="card-title">How to Swap Red &amp; Black in the JST-XH Plug (No Crimper Needed)</span>
+      </div>
+      <div class="sub">
+        Flip the white plug over to the side with the <strong>two small square windows</strong> showing the metal crimp pins inside:
+      </div>
+
+      <svg viewBox="0 0 680 144" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(6, 6)">
+          <rect x="0" y="0" width="210" height="132" rx="8" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+          <text x="12" y="20" fill="var(--foreground)" font-size="11" font-weight="700">A. Gently lift plastic tab</text>
+          <rect x="24" y="40" width="76" height="62" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+          <rect x="44" y="48" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+          <rect x="48" y="51" width="24" height="11" rx="1" fill="#94a3b8"/>
+          <rect x="44" y="48" width="9" height="17" rx="1" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
+          <rect x="44" y="77" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+          <rect x="48" y="80" width="24" height="11" rx="1" fill="#94a3b8"/>
+          <rect x="44" y="77" width="9" height="17" rx="1" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+          <line x1="100" y1="56" x2="192" y2="56" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+          <line x1="100" y1="56" x2="192" y2="56" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <line x1="100" y1="86" x2="192" y2="86" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+          <line x1="18" y1="29" x2="47" y2="54" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="48" cy="55" r="3" fill="#0ea5e9"/>
+          <text x="12" y="121" fill="var(--muted-foreground)" font-size="10">Use a needle or craft knife tip</text>
+        </g>
+
+        <g transform="translate(235, 6)">
+          <rect x="0" y="0" width="210" height="132" rx="8" fill="var(--secondary)" stroke="var(--border)" stroke-width="1"/>
+          <text x="12" y="20" fill="var(--foreground)" font-size="11" font-weight="700">B. Slide both pins out &amp; swap</text>
+          <rect x="18" y="40" width="60" height="62" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+          <rect x="34" y="48" width="26" height="17" rx="2" fill="#4b5563"/>
+          <rect x="34" y="77" width="26" height="17" rx="2" fill="#4b5563"/>
+          <rect x="108" y="51" width="22" height="10" rx="1.5" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+          <line x1="130" y1="56" x2="196" y2="56" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+          <line x1="130" y1="56" x2="196" y2="56" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <rect x="108" y="81" width="22" height="10" rx="1.5" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+          <line x1="130" y1="86" x2="196" y2="86" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 95 52 C 86 63, 86 80, 95 90" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="95,93 90,85 98,86" fill="#f59e0b"/>
+          <polygon points="95,49 90,57 98,56" fill="#f59e0b"/>
+          <text x="12" y="121" fill="var(--muted-foreground)" font-size="10">Pull wire gently while tab is lifted</text>
+        </g>
+
+        <g transform="translate(464, 6)">
+          <rect x="0" y="0" width="210" height="132" rx="8" fill="rgba(34,197,94,0.08)" stroke="var(--success)" stroke-width="1"/>
+          <text x="12" y="20" fill="var(--success)" font-size="11" font-weight="700">C. Push back in until click</text>
+          <rect x="24" y="40" width="76" height="62" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+          <rect x="44" y="48" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+          <rect x="48" y="51" width="24" height="11" rx="1" fill="#94a3b8"/>
+          <rect x="44" y="77" width="32" height="17" rx="2" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
+          <rect x="48" y="80" width="24" height="11" rx="1" fill="#94a3b8"/>
+          <line x1="100" y1="56" x2="192" y2="56" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+          <line x1="100" y1="86" x2="192" y2="86" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+          <line x1="100" y1="86" x2="192" y2="86" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <text x="148" y="45" fill="var(--success)" font-size="10" font-weight="700">+24V</text>
+          <text x="148" y="105" fill="var(--foreground)" font-size="10" font-weight="700">GND (-)</text>
+          <text x="12" y="121" fill="var(--muted-foreground)" font-size="10">Tug lightly to confirm pins lock</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- CARD 3: Full Connection to 24V COB LED Strip -->
+    <div class="card">
+      <div class="card-head">
+        <span class="badge">3</span>
+        <span class="card-title">Complete Wiring to Your 24V LED Strip</span>
+      </div>
+
+      <svg viewBox="0 0 680 112" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="132" height="88" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
+        <text x="74" y="28" fill="#a7f3d0" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">AD5X LED PORT</text>
+        <rect x="44" y="36" width="96" height="50" rx="4" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+        <text x="24" y="55" fill="#86efac" font-size="15" font-weight="800" font-family="monospace">+</text>
+        <text x="24" y="77" fill="#e2e8f0" font-size="15" font-weight="800" font-family="monospace">-</text>
+        <circle cx="78" cy="49" r="4" fill="#e2e8f0" stroke="#475569"/>
+        <circle cx="78" cy="71" r="4" fill="#e2e8f0" stroke="#475569"/>
+
+        <rect x="128" y="38" width="54" height="46" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+        <text x="155" y="65" fill="#374151" font-size="9" font-weight="700" font-family="monospace" text-anchor="middle">JST-XH</text>
+
+        <rect x="404" y="24" width="268" height="72" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="412" y="42" width="22" height="14" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+        <rect x="412" y="64" width="22" height="14" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1"/>
+
+        <line x1="182" y1="49" x2="421" y2="49" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+        <line x1="182" y1="71" x2="421" y2="71" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+        <line x1="182" y1="71" x2="421" y2="71" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="422" cy="49" r="3.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+        <circle cx="422" cy="71" r="3.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+
+        <rect x="242" y="26" width="96" height="17" rx="4" fill="#991b1b"/>
+        <text x="290" y="38" fill="#fef2f2" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">+24V DC (RED)</text>
+        <rect x="242" y="79" width="96" height="17" rx="4" fill="#1f2937" stroke="#6b7280" stroke-width="0.8"/>
+        <text x="290" y="91" fill="#f3f4f6" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">GND - (BLK)</text>
+
+        <text x="441" y="53" fill="#dc2626" font-size="11" font-weight="800" font-family="monospace">+24V</text>
+        <text x="441" y="75" fill="#334155" font-size="11" font-weight="800" font-family="monospace">GND (-)</text>
+        <rect x="496" y="42" width="164" height="36" rx="4" fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
+        <text x="578" y="64" fill="#713f12" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">24V COB LED STRIP</text>
+      </svg>
+
+      <div class="steps-row">
+        <div class="step-pill">
+          <strong>Shortcut (no de-pinning)</strong>
+          <span>If your pigtail is reversed, you can also connect its <em>black</em> wire to the strip's <span class="mono">+24V</span> pad and <em>red</em> to <span class="mono">-</span>.</span>
+        </div>
+        <div class="step-pill">
+          <strong>Multimeter check</strong>
+          <span>Power on → red probe on <span class="mono">+</span>, black on <span class="mono">-</span> reads <span class="mono">+24.0 V</span>. Keep probes apart so you don't short the pins.</span>
+        </div>
+        <div class="step-pill">
+          <strong>If it stays dark</strong>
+          <span>Plain 24V LED strips are diodes — reversed polarity won't hurt them, it just keeps them off. Power off and swap the two wires.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Cable Length, Wire Gauge, Routing & Software Control -->
+    <div class="card">
+      <div class="card-head">
+        <span class="badge">4</span>
+        <span class="card-title">Cable Length, Gauge, Routing &amp; Firmware Control</span>
+      </div>
+      <div class="specs-grid">
+        <div class="step-pill">
+          <strong>Cable Length: 80 cm – 1 m</strong>
+          <span>OEM LED bar uses a ~72 cm lead. Ordering a <strong>1 m</strong> lead (or extending a 15–30 cm pigtail) gives clean slack so the rear cover opens without tugging the plug.</span>
+        </div>
+        <div class="step-pill">
+          <strong>Wire Gauge &amp; Power</strong>
+          <span><strong>22 AWG</strong> (or 24 AWG) 2-core wire. Use <strong>24V DC</strong> LED strips only (do not connect 5V or 12V strips directly without a buck converter).</span>
+        </div>
+        <div class="step-pill">
+          <strong>Frame Routing Path</strong>
+          <span>Mount strip along the top front frame → thread cable down the right front column → along the right metal beam → through the rear pass-through into the mainboard bay.</span>
+        </div>
+        <div class="step-pill">
+          <strong>Z-Mod / Mainsail PWM Control</strong>
+          <span>Control and dim directly via macros: <span class="mono">LED_ON</span>, <span class="mono">LED_OFF</span>, or <span class="mono">LED S=50</span> (0–100%). Stock firmware switches it on at boot and via Orca-Flashforge / Flash Maker.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
