@@ -75,21 +75,21 @@ All meshes are verified **100% watertight / manifold** with zero overhangs steep
 | File | Part | Size (X × Y × Z) | Notes |
 | --- | --- | --- | --- |
 | [`01_camera_shell.stl`](camera-mount/stl/01_camera_shell.stl) | Camera Shell | `15.2 × 30.0 × 10.4 mm` | Prints face-down (lens hole on bed); 45° V-groove lid tracks |
-| [`02_lid_socket.stl`](camera-mount/stl/02_lid_socket.stl) | Sliding Lid + Ball Socket + Strain-Relief Tail | `16.6 × 40.0 × 13.2 mm` | Prints inner-face down; 4-petal tapered socket for 12 mm ball + zip-tie waist |
-| [`03_lock_ring.stl`](camera-mount/stl/03_lock_ring.stl) | Tapered Locking Collar | `22.3 × 22.3 × 7.2 mm` | Knurled 12-lobe collar wedges the 4 petals tight to lock camera angle |
-| [`04_tape_base_ball.stl`](camera-mount/stl/04_tape_base_ball.stl) | Double-Sided Tape Base + 12 mm Ball | `34.0 × 26.0 × 23.5 mm` | Flat bonding pad for VHB / double-sided tape |
+| [`02_lid_ball.stl`](camera-mount/stl/02_lid_ball.stl) | Sliding Lid + 12 mm Ball + Strain-Relief Tail | `12.0 × 40.0 × 25.6 mm` | Prints inner-face down; snug 0.12 mm lid fit; ball on a 7.4 mm stalk; zip-tie waist |
+| [`03_lock_nut.stl`](camera-mount/stl/03_lock_nut.stl) | Threaded Lock Nut | `25.0 × 25.0 × 14.0 mm` | Knurled; internal 2.5 mm-pitch thread + cone that squeezes the petals. Prints cone-end down |
+| [`04_tape_base_socket.stl`](camera-mount/stl/04_tape_base_socket.stl) | Tape Base + Threaded 4-Petal Socket | `34.0 × 26.0 × 17.3 mm` | Flat pad for VHB / double-sided tape; threaded boss under the socket |
 | [`05_cable_winder.stl`](camera-mount/stl/05_cable_winder.stl) | Stick-On Cable Winder | `62.0 × 22.0 × 18.0 mm` | Dual-bollard spool to tidy excess USB cable on the frame |
 | [`06_cable_clip.stl`](camera-mount/stl/06_cable_clip.stl) | Stick-On Cable Clip | `16.0 × 9.0 × 10.0 mm` | Prints on its side for strong C-clip spring arms (fits ~3.5–4.5 mm cable) |
-| [`ad5x_camera_kit_full_plate.stl`](camera-mount/stl/ad5x_camera_kit_full_plate.stl) | Complete Single Build Plate | `102.0 × 87.0 × 23.5 mm` | All parts above + 4× cable clips arranged with ≥ 6 mm spacing |
+| [`ad5x_camera_kit_full_plate.stl`](camera-mount/stl/ad5x_camera_kit_full_plate.stl) | Complete Single Build Plate | `102.0 × 87.0 × 25.6 mm` | All parts above + 4× cable clips arranged with ≥ 6 mm spacing |
 
 ### Printing & Assembly
 
 - **Material:** PETG or ASA recommended (especially if enclosed); PLA works for open-frame use.
-- **Settings:** `0.2 mm` layer height, `3–4` perimeters/walls, `20%` infill, **no supports**, **no brim needed** (optional small brim on `04_tape_base_ball.stl` if bed adhesion is marginal).
+- **Settings:** `0.2 mm` layer height, `3–4` perimeters/walls, `20%` infill, **no supports**, **no brim needed** (optional small brim on `04_tape_base_socket.stl` if bed adhesion is marginal).
 - **Assembly:**
-  1. Drop the camera module lens-first into `01_camera_shell.stl` and slide `02_lid_socket.stl` in from the USB-C end until it seats.
-  2. Slip `03_lock_ring.stl` over the neck of `04_tape_base_ball.stl` **before** snapping the ball into the 4-petal socket.
-  3. Aim the camera, then slide the tapered collar up onto the petals to lock the angle.
+  1. Drop the camera module lens-first into `01_camera_shell.stl` and slide `02_lid_ball.stl` in from the USB-C end until it seats.
+  2. Drop `03_lock_nut.stl` over the ball onto the stalk, **narrow (cone) end towards the lid**, then push the ball into the 4-petal socket on `04_tape_base_socket.stl`.
+  3. Aim the camera, then lift the nut over the petals and screw it onto the base's thread (clockwise). About a turn after it touches the petals the ball locks; back it off a little to re-aim.
   4. Strap the USB cable to the lid's notched strain-relief tail with a small zip-tie or velcro strip, and route slack using the stick-on cable clips and winder.
 
 ### Regenerating the STLs

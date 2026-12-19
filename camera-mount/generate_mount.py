@@ -523,209 +523,243 @@ def build_camera_shell():
 
 
 # ---------------------------------------------------------------------------
-# PART 2: Sliding Back Lid + 4-Petal Ball Socket + Cable Strain-Relief Tail
+# Ball joint with a screw-down lock nut
+# ---------------------------------------------------------------------------
+# The ball is on the lid; the split socket is on the tape base. The base has a
+# threaded boss under the socket. The lock nut has an internal thread and,
+# above it, a conical bore. Screwing the nut down the boss drives the cone onto
+# the tapering outside of the 4 petals and squeezes them onto the ball, so the
+# grip is set by how far you turn the nut.
+#
+# Base frame (Z up from the bed, pad top at Z = 2.6):
+#   boss      Z  2.6 .. 10.1   right-hand thread, pitch 2.5, 45 deg flanks
+#   bowl      Z 10.1 .. 11.1   unsplit ring
+#   petals    Z 11.1 .. 17.3   4 petals, outer r 8.50 -> 7.55
+#   ball centre Z 14.705, socket radius 6.10 for a 12.0 mm ball
+
+BALL_R = 6.0
+SOCK_R = 6.10            # 0.1 mm radial play before the nut squeezes
+LID_FIT = 0.12           # sliding-lid clearance per side (was 0.35: too loose)
+
+PAD_TOP = 2.6
+THREAD_P = 2.5           # pitch
+THREAD_D = 0.9           # depth (45 deg flanks)
+BOSS_MINOR = 8.6
+BOSS_TOP = 10.1
+BOSS_LEAD = 1.25         # thread fades out over the top 1.25 mm (easy start)
+THREAD_C = 0.3           # radial clearance nut <-> boss
+BOWL_TOP = 11.1
+PETAL_R_BOT = 8.50
+PETAL_R_TOP = 7.55
+NUT_THREAD_H = 7.0       # nut local Z 0 .. 7.0: internal thread
+NUT_RELIEF_TOP = 8.5     # nut local Z 7.0 .. 8.5: plain bore
+NUT_RELIEF_R = 9.3
+NUT_H = 14.0             # nut local Z 8.5 .. 14.0: cone
+NUT_SQUEEZE = 0.5        # cone radius = petal radius - this, with the nut fully down
+NUT_R_OUT = 12.0
+
+SOCK_ZC = BOSS_TOP + math.sqrt(SOCK_R ** 2 - 4.0 ** 2)   # dish edge r = 4.0 at the boss top
+PETAL_TIP = SOCK_ZC + 2.6
+
+
+def petal_r(z):
+    """Outside radius of the petals at base-frame height z."""
+    t = (z - BOWL_TOP) / (PETAL_TIP - BOWL_TOP)
+    return PETAL_R_BOT + (PETAL_R_TOP - PETAL_R_BOT) * t
+
+
+def thread_h(u):
+    """Trapezoid thread profile, 0 (root) .. 1 (crest), u = phase in [0, 1)."""
+    u -= math.floor(u)
+    flank = THREAD_D / THREAD_P   # 45 deg: axial run = depth
+    flat = (1.0 - 2.0 * flank) / 2.0
+    if u < flat:
+        return 0.0
+    if u < flat + flank:
+        return (u - flat) / flank
+    if u < 2 * flat + flank:
+        return 1.0
+    return 1.0 - (u - 2 * flat - flank) / flank
+
+
+def add_rows_tube(mesh, rows, segs, cx=0.0, cy=0.0):
+    """
+    Closed tube from rows [(z, r_in[segs], r_out[segs])], bottom row first.
+    Rows may repeat a z (a step in radius). Inner and outer walls share rows.
+    """
+    def P(r, i, z):
+        a = 2.0 * math.pi * i / segs
+        return (cx + r * math.cos(a), cy + r * math.sin(a), z)
+
+    outer = [[P(ro[i], i, z) for i in range(segs)] for z, ri, ro in rows]
+    inner = [[P(ri[i], i, z) for i in range(segs)] for z, ri, ro in rows]
+    for k in range(len(rows) - 1):
+        for i in range(segs):
+            j = (i + 1) % segs
+            mesh.add_quad(outer[k][i], outer[k][j], outer[k + 1][j], outer[k + 1][i])
+            mesh.add_quad(inner[k][j], inner[k][i], inner[k + 1][i], inner[k + 1][j])
+    b, t = 0, len(rows) - 1
+    for i in range(segs):
+        j = (i + 1) % segs
+        mesh.add_quad(outer[b][i], inner[b][i], inner[b][j], outer[b][j])
+        mesh.add_quad(outer[t][i], outer[t][j], inner[t][j], inner[t][i])
+
+
+def _zs(z0, z1, dz):
+    n = max(1, int(math.ceil((z1 - z0) / dz - 1e-9)))
+    return [z0 + (z1 - z0) * k / n for k in range(n + 1)]
+
+
+def add_ball_socket(m, cx, cy):
+    """Threaded boss + 4-petal socket, base frame (pad top at Z = PAD_TOP)."""
+    segs = 120
+    # threaded boss (as a thick tube; the centre is filled by the dish solid below)
+    rows = []
+    for z in _zs(PAD_TOP, BOSS_TOP, THREAD_P / 40):
+        fade = min(1.0, max(0.0, (BOSS_TOP - z) / BOSS_LEAD))
+        ro = []
+        for i in range(segs):
+            th = 2.0 * math.pi * i / segs
+            u = (z - PAD_TOP) / THREAD_P - th / (2.0 * math.pi)
+            ro.append(BOSS_MINOR + THREAD_D * thread_h(u) * fade)
+        rows.append((z, [7.0] * segs, ro))
+    add_rows_tube(m, rows, segs, cx, cy)
+
+    # centre of the boss with the spherical dish the ball sits in
+    dish_bot = SOCK_ZC - SOCK_R
+    edge_r = math.sqrt(SOCK_R ** 2 - (BOSS_TOP - SOCK_ZC) ** 2)
+    prof = [(7.2, PAD_TOP), (7.2, BOSS_TOP), (edge_r, BOSS_TOP)]
+    for k in range(1, 9):
+        z = BOSS_TOP - (BOSS_TOP - dish_bot) * k / 8.0
+        prof.append((math.sqrt(max(0.0, SOCK_R ** 2 - (z - SOCK_ZC) ** 2)), z))
+    prof[-1] = (0.0, dish_bot)
+    add_revolve_solid(m, prof, cx=cx, cy=cy, segs=48)
+
+    # unsplit bowl ring
+    bowl = [(PETAL_R_BOT, BOSS_TOP), (PETAL_R_BOT, BOWL_TOP)]
+    for k in range(7):
+        z = BOWL_TOP - (BOWL_TOP - BOSS_TOP) * k / 6.0
+        bowl.append((math.sqrt(SOCK_R ** 2 - (z - SOCK_ZC) ** 2), z))
+    add_annular_revolve(m, bowl, cx=cx, cy=cy, segs=48)
+
+    # 4 petals: tapered outside, spherical inside, small lead-in at the tip
+    r_in_tip = math.sqrt(SOCK_R ** 2 - (PETAL_TIP - SOCK_ZC) ** 2)
+    petal = [(PETAL_R_BOT, BOWL_TOP), (PETAL_R_TOP, PETAL_TIP), (r_in_tip + 0.5, PETAL_TIP)]
+    steps = 16
+    for k in range(steps + 1):
+        z = (PETAL_TIP - 0.35) - ((PETAL_TIP - 0.35) - BOWL_TOP) * k / steps
+        petal.append((math.sqrt(max(0.1, SOCK_R ** 2 - (z - SOCK_ZC) ** 2)), z))
+    gap = math.radians(18.0)
+    span = math.radians(72.0)
+    for p in range(4):
+        a0 = p * (math.pi / 2.0) + gap / 2.0
+        add_annular_revolve(m, petal, cx=cx, cy=cy, segs=12, a0=a0, a1=a0 + span)
+
+
+# ---------------------------------------------------------------------------
+# PART 2: Sliding Back Lid + 12 mm Ball + Cable Strain-Relief Tail
 # ---------------------------------------------------------------------------
 
-def build_lid_socket():
+def build_lid_ball():
     """
-    Prints inner-face down on Z=0 (ZERO supports!):
-      - Lid plate thickness = 2.0 mm (Z = 0 .. 2.0)
-      - Matching V-tongue edges (0.25 mm clearance per side vs shell groove)
-      - Slides into shell from USB-C end (Y = 28.2 mm long, stops cleanly against lens wall)
-      - Cable strain-relief tail extending 11 mm past USB-C end (flush with Z = 0..2.0,
-        completely below the 11.8 mm USB-C cable boot, with zip-tie notches!)
-      - 4-petal tapered ball socket on outer back face (Z >= 2.0), centered at (0, 15.5)
-        for a 12.0 mm diameter ball.
+    Prints inner-face down on Z = 0 (no supports).
+      - Lid plate follows the shell's 45 deg V-groove, LID_FIT smaller per side,
+        so it slides in snugly instead of rattling.
+      - 12 mm ball on a 7.4 mm stalk, centred at (0, 15). The stalk is long
+        enough for the lock nut to hang on it below the ball while the ball is
+        pushed into the socket.
+      - Cable strain-relief tail past the USB-C end with zip-tie waist.
     """
     m = Mesh()
-
-    # Shell groove at Z_shell = 8.4..10.4 has x = 5.3 -> 6.1 (at 9.2..9.6) -> 5.3.
-    # In lid local coords, Z_lid = 0 corresponds to Z_shell = 8.4 (touching back of PCB),
-    # and Z_lid = 2.0 corresponds to Z_shell = 10.4 (outer back face).
-    # Subtract 0.25 mm clearance in X (and 0.1 mm in Z):
-    #   Lid body width = 10.1 mm (X: -5.05..+5.05), V-ridge out to ±5.80 mm!
-    lid_len = 28.0  # cavity is 28.2 mm -> 0.2 mm play
+    d = LID_FIT
+    lid_len = 28.0   # cavity is 28.2 mm
+    t = 1.95         # lid thickness (groove zone is 2.0)
     lid_xz = [
-        (-5.00, 0.0),
-        (5.00, 0.0),
-        (5.75, 0.75),
-        (5.75, 1.15),
-        (5.00, 1.90),
-        (-5.00, 1.90),
-        (-5.75, 1.15),
-        (-5.75, 0.75),
+        (-(5.3 - d), 0.0),
+        (5.3 - d, 0.0),
+        (6.1 - d, 0.8),
+        (6.1 - d, 1.2),
+        (5.3 - d + (2.0 - t), t),
+        (-(5.3 - d + (2.0 - t)), t),
+        (-(6.1 - d), 1.2),
+        (-(6.1 - d), 0.8),
     ]
     extrude_polygon_y(m, lid_xz, 0.0, lid_len)
 
-    # Cable strain-relief tongue extending past the USB-C end (Y = lid_len .. lid_len + 12.0)
-    # Narrowed to 8.0 mm with zip-tie waist (5.4 mm wide) so a small zip-tie or velcro
-    # straps the USB cable solidly to the case!
     tail_xy = [
-        (-4.0, lid_len),
-        (4.0, lid_len),
-        (4.0, lid_len + 3.5),
-        (2.7, lid_len + 4.5),
-        (2.7, lid_len + 8.5),
-        (4.0, lid_len + 9.5),
-        (4.0, lid_len + 12.0),
-        (-4.0, lid_len + 12.0),
-        (-4.0, lid_len + 9.5),
-        (-2.7, lid_len + 8.5),
-        (-2.7, lid_len + 4.5),
-        (-4.0, lid_len + 3.5),
+        (-4.0, lid_len), (4.0, lid_len), (4.0, lid_len + 3.5), (2.7, lid_len + 4.5),
+        (2.7, lid_len + 8.5), (4.0, lid_len + 9.5), (4.0, lid_len + 12.0),
+        (-4.0, lid_len + 12.0), (-4.0, lid_len + 9.5), (-2.7, lid_len + 8.5),
+        (-2.7, lid_len + 4.5), (-4.0, lid_len + 3.5),
     ]
-    extrude_polygon_z(m, tail_xy, 0.0, 1.90)
+    extrude_polygon_z(m, tail_xy, 0.0, t)
 
-    # Socket pedestal + 4 tapered split petals on top of lid (Z >= 1.90)
-    sx, sy = 0.0, 15.0
-    R_sock = 6.20        # 12.4 mm inner sphere dia (for 12.0 mm ball -> 0.2 mm radial clearance)
-    z_c = 10.6           # ball center
-    z_tip = z_c + 2.6    # 13.2 mm (retention ~25° past equator)
-
-    add_revolve_solid(m, [
-        (4.85, 1.90),
-        (7.40, 4.50),
-    ], cx=sx, cy=sy, segs=48)
-
-    # Full 360° cup transition from Z=4.5 to Z=5.4 (outer 7.4->8.3, inner sphere)
-    bowl_loop = []
-    # Outer edge going UP
-    bowl_loop.append((7.4, 4.5))
-    bowl_loop.append((8.3, 5.4))
-    # Inner spherical edge going DOWN from z=5.4 to z=4.5
-    for k in range(7):
-        z = 5.4 - (5.4 - 4.5) * k / 6.0
-        dz = z_c - z
-        r_in = math.sqrt(max(0.0, R_sock * R_sock - dz * dz))
-        bowl_loop.append((r_in, z))
-    add_annular_revolve(m, bowl_loop, cx=sx, cy=sy, segs=48)
-
-    # 4 Split Petals from Z = 5.4 to Z = z_tip (13.2 mm)
-    # Tapered outer profile: r_out = 8.3 mm at Z=5.4 tapering smoothly to 7.65 mm at Z=13.2
-    # Wait: at equator Z=10.6, r_in = 6.20 mm; r_out = 8.3 - (8.3-7.65)*(10.6-5.4)/(13.2-5.4) = 7.87 mm
-    # -> petal wall thickness at equator = 1.67 mm (4 perimeters — super strong & springy!).
-    # At tip Z=13.2, r_in = sqrt(6.2^2 - 2.6^2) = 5.63 mm; r_out = 7.65 mm -> wall = 2.02 mm!
-    petal_loop = []
-    # Outer tapered profile going UP (Z=5.4..13.2)
-    r_out_bot = 8.30
-    r_out_top = 7.65
-    petal_loop.append((r_out_bot, 5.4))
-    petal_loop.append((r_out_top, z_tip))
-    # Small chamfered lip at tip for easy snap-on
-    r_in_tip = math.sqrt(R_sock * R_sock - (z_tip - z_c) ** 2)
-    petal_loop.append((r_in_tip + 0.5, z_tip))
-    # Inner spherical surface going DOWN from z_tip-0.4 to 5.4
-    steps = 14
-    for k in range(steps + 1):
-        z = (z_tip - 0.35) - ((z_tip - 0.35) - 5.4) * k / steps
-        dz = z - z_c
-        r_in = math.sqrt(max(0.1, R_sock * R_sock - dz * dz))
-        petal_loop.append((r_in, z))
-
-    # 4 petals, each spanning 72° with 18° gaps (~2.5 mm slots so petals flex cleanly!)
-    gap_rad = math.radians(18.0)
-    span_rad = math.radians(72.0)
-    for p in range(4):
-        a_start = p * (math.pi / 2.0) + gap_rad / 2.0
-        add_annular_revolve(m, petal_loop, cx=sx, cy=sy, segs=12, a0=a_start, a1=a_start + span_rad)
-
-    m.drop_to_z0()
-    return m
-
-
-# ---------------------------------------------------------------------------
-# PART 3: Tapered Locking Collar (knurled 12-sided ring)
-# ---------------------------------------------------------------------------
-
-def build_lock_ring():
-    """
-    Slip-on tapered locking collar for the 4-petal ball socket.
-    Petal outer radius tapers from 8.30 mm (base) to 7.65 mm (tip) over 7.8 mm.
-    Collar inner radius tapers from 8.40 mm (bottom) to 7.70 mm (top) over 7.2 mm
-    -> slips freely over the ball neck before snapping the socket on,
-       then slides onto the petals and wedges them tight to lock the angle!
-    """
-    m = Mesh()
-    h = 7.2
-    r_in_bot = 8.45   # 16.9 mm ID at bottom
-    r_in_top = 7.70   # 15.4 mm ID at top
-    r_out = 10.6      # 21.2 mm OD (thick ~2.1–2.9 mm wall)
-
-    # 12-sided grip outer profile + smooth 48-seg conical inner bore
-    # Build via 48 segments with gentle 12-lobe fluting on outer radius!
-    segs = 48
-    n_lobes = 12
-    for i in range(segs):
-        j = (i + 1) % segs
-        a0 = 2.0 * math.pi * i / segs
-        a1 = 2.0 * math.pi * j / segs
-
-        ro0 = r_out + 0.55 * math.cos(n_lobes * a0)
-        ro1 = r_out + 0.55 * math.cos(n_lobes * a1)
-
-        # 4 corners at bottom and top
-        ob0 = (ro0 * math.cos(a0), ro0 * math.sin(a0), 0.0)
-        ob1 = (ro1 * math.cos(a1), ro1 * math.sin(a1), 0.0)
-        ot0 = (ro0 * math.cos(a0), ro0 * math.sin(a0), h)
-        ot1 = (ro1 * math.cos(a1), ro1 * math.sin(a1), h)
-
-        ib0 = (r_in_bot * math.cos(a0), r_in_bot * math.sin(a0), 0.0)
-        ib1 = (r_in_bot * math.cos(a1), r_in_bot * math.sin(a1), 0.0)
-        it0 = (r_in_top * math.cos(a0), r_in_top * math.sin(a0), h)
-        it1 = (r_in_top * math.cos(a1), r_in_top * math.sin(a1), h)
-
-        # Outer wall
-        m.add_quad(ob0, ob1, ot1, ot0)
-        # Inner tapered wall (normal inward)
-        m.add_quad(ib1, ib0, it0, it1)
-        # Bottom ring (normal -Z)
-        m.add_quad(ob0, ib0, ib1, ob1)
-        # Top ring (normal +Z)
-        m.add_quad(ot0, ot1, it1, it0)
-
-    return m
-
-
-# ---------------------------------------------------------------------------
-# PART 4: Double-Sided Tape Base + 12 mm Ball (zero supports!)
-# ---------------------------------------------------------------------------
-
-def build_tape_base_ball():
-    """
-    Flat double-sided tape base (34 x 26 x 2.6 mm) + 12.0 mm sphere on a neck.
-    All overhangs <= 45° so it prints cleanly with zero supports.
-    """
-    m = Mesh()
-
-    # Rounded rectangular flat tape pad: 34 x 26 x 2.6 mm
-    base_poly = rounded_rect_pts(0.0, 0.0, 34.0, 26.0, 4.0, segs=8)
-    extrude_polygon_z(m, base_poly, 0.0, 2.6)
-
-    # Neck + 12.0 mm ball (R = 6.0 mm)
-    # Center of ball at Z = 17.5 mm.
-    # 45° point on bottom of sphere: r = 6.0 * cos(45°) = 4.243 mm at z = 17.5 - 4.243 = 13.257 mm.
-    # Neck diameter = 7.4 mm (r = 3.7 mm) -> flares at 45° from (3.7, 12.71) to (4.243, 13.257)!
-    R = 6.0
-    z_c = 17.5
+    # ball on a stalk: nut (NUT_H tall) resting on the lid must clear the petal tips
+    z_c = t + NUT_H + 2.6 + 1.0
     r_neck = 3.7
-    r_45 = R * math.cos(math.pi / 4.0)     # 4.2426
-    z_45 = z_c - r_45                       # 13.2574
-    z_flare_start = z_45 - (r_45 - r_neck)  # 12.7147
-
-    prof = [
-        (5.6, 2.6),           # strong base fillet on tape pad
-        (r_neck, 4.5),        # smooth taper to neck
-        (r_neck, z_flare_start),
-    ]
-    # Sphere from -45° to +90° (top pole)
+    r_45 = BALL_R * math.cos(math.pi / 4.0)
+    z_45 = z_c - r_45
+    z_flare = z_45 - (r_45 - r_neck)
+    prof = [(5.0, t), (r_neck, t + 1.3), (r_neck, z_flare)]
     steps = 20
     for k in range(steps + 1):
         lat = -math.pi / 4.0 + (0.75 * math.pi) * k / steps
-        r = R * math.cos(lat)
-        z = z_c + R * math.sin(lat)
-        prof.append((r, z))
+        prof.append((BALL_R * math.cos(lat), z_c + BALL_R * math.sin(lat)))
+    add_revolve_solid(m, prof, cx=0.0, cy=15.0, segs=48)
+    return m
 
-    add_revolve_solid(m, prof, cx=0.0, cy=0.0, segs=48)
+
+# ---------------------------------------------------------------------------
+# PART 3: Threaded Lock Nut (knurled)
+# ---------------------------------------------------------------------------
+
+def build_lock_nut():
+    """
+    Internal thread (mates the base boss) + plain relief + conical bore that
+    squeezes the petals. Modelled in the assembled frame (thread at the bottom),
+    then flipped so it prints cone-end down: every internal overhang is 45 deg.
+    The narrow end of the cone (r ~7.1) passes over the 12 mm ball.
+    """
+    m = Mesh()
+    segs = 120
+    z_bot = PAD_TOP          # assembled position with the nut screwed fully down
+    rows = []
+
+    def outer():
+        return [NUT_R_OUT + 0.5 * math.cos(12 * 2.0 * math.pi * i / segs) for i in range(segs)]
+
+    for z in _zs(0.0, NUT_THREAD_H, THREAD_P / 40):
+        fade = min(1.0, z / 1.0, (NUT_THREAD_H - z) / 0.6)
+        fade = max(0.0, fade)
+        ri = []
+        for i in range(segs):
+            th = 2.0 * math.pi * i / segs
+            u = z / THREAD_P - th / (2.0 * math.pi)
+            # nut surface = boss surface + clearance; where faded, no ridge (root)
+            h = 1.0 - (1.0 - thread_h(u)) * fade
+            ri.append(BOSS_MINOR + THREAD_C + THREAD_D * h)
+        rows.append((z, ri, outer()))
+    rows.append((NUT_THREAD_H, [NUT_RELIEF_R] * segs, outer()))
+    rows.append((NUT_RELIEF_TOP, [NUT_RELIEF_R] * segs, outer()))
+    for z in _zs(NUT_RELIEF_TOP, NUT_H, 0.5):
+        r = petal_r(z + z_bot) - NUT_SQUEEZE
+        rows.append((z, [r] * segs, outer()))
+    add_rows_tube(m, rows, segs)
+    # flip for printing (cone end on the bed); a 180 deg turn about X keeps it a solid
+    m.transform(lambda p: (p[0], -p[1], NUT_H - p[2]))
+    return m
+
+
+# ---------------------------------------------------------------------------
+# PART 4: Double-Sided Tape Base + Threaded Ball Socket
+# ---------------------------------------------------------------------------
+
+def build_tape_base_socket():
+    """Flat 34 x 26 x 2.6 mm tape pad with the threaded boss and 4-petal socket."""
+    m = Mesh()
+    base_poly = rounded_rect_pts(0.0, 0.0, 34.0, 26.0, 4.0, segs=8)
+    extrude_polygon_z(m, base_poly, 0.0, PAD_TOP)
+    add_ball_socket(m, 0.0, 0.0)
     return m
 
 
@@ -838,16 +872,16 @@ def save_and_verify(name, mesh):
 
 def main():
     shell = build_camera_shell()
-    lid = build_lid_socket()
-    ring = build_lock_ring()
-    base = build_tape_base_ball()
+    lid = build_lid_ball()
+    ring = build_lock_nut()
+    base = build_tape_base_socket()
     winder = build_cable_winder()
     clip = build_cable_clip()
 
     save_and_verify("01_camera_shell.stl", shell)
-    save_and_verify("02_lid_socket.stl", lid)
-    save_and_verify("03_lock_ring.stl", ring)
-    save_and_verify("04_tape_base_ball.stl", base)
+    save_and_verify("02_lid_ball.stl", lid)
+    save_and_verify("03_lock_nut.stl", ring)
+    save_and_verify("04_tape_base_socket.stl", base)
     save_and_verify("05_cable_winder.stl", winder)
     save_and_verify("06_cable_clip.stl", clip)
 
