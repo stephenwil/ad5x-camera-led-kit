@@ -92,6 +92,23 @@ All meshes are verified **100% watertight / manifold** with zero overhangs steep
   3. Aim the camera, then lift the nut over the petals and screw it onto the base's thread (clockwise). About a turn after it touches the petals the ball locks; back it off a little to re-aim.
   4. Strap the USB cable to the lid's notched strain-relief tail with a small zip-tie or velcro strip, and route slack using the stick-on cable clips and winder.
 
+### Corner Housing (stock camera position)
+
+A one-piece alternative to the ball mount, for a printer without the stock camera. It holds the same camera module inside the front-right post, where the FlashForge camera goes, aimed 48° round towards the bed and 15° down. It needs one screw and no tape. Test-fitted on an AD5X.
+
+| File | Part | Size (X × Y × Z) | Notes |
+| --- | --- | --- | --- |
+| [`08_corner_housing.stl`](camera-mount/stl/08_corner_housing.stl) | Camera shell with fused bracket | `23.3 × 30.0 × 24.3 mm` | Prints as supplied, lens hole on the bed, no supports or brim. PETG: about 20 minutes and 4 g |
+| [`09_corner_cover.stl`](camera-mount/stl/09_corner_cover.stl) | Sliding cover + cable tail | `12.4 × 40.0 × 2.0 mm` | `02_lid_ball` without the ball, with small detents that hold it closed |
+
+- **Screw:** `3.5 mm` across the threads, with about `6 mm` of thread under the head. It cuts its own thread in the `3.1 mm` hole, which is only `5.25 mm` deep, so put a washer under the head of a longer screw or it will push through into the camera.
+- **Which hole:** the plain hole in the post, directly **above** the threaded one. The small angled slot is `20 mm` above it.
+- **Fitting:**
+  1. Drop the camera in lens-first and slide the cover on from the USB-C end. Strap the cable to the tail with a small zip-tie.
+  2. Hold the housing inside the post with the USB-C plug pointing down, and put the peg in the angled slot.
+  3. Drive the screw from the front of the post, through the plain hole into the housing.
+- The aim is fixed. To change it, edit `YAW`, `PITCH` and `LENS` at the top of the generator.
+
 ### Regenerating the STLs
 
 [`camera-mount/generate_mount.py`](camera-mount/generate_mount.py) is a pure-Python parametric generator with zero third-party dependencies:
@@ -101,3 +118,10 @@ python3 camera-mount/generate_mount.py
 ```
 
 It rebuilds all 7 STL files in `camera-mount/stl/` and automatically verifies manifold watertightness and positive volume for every mesh.
+
+The corner housing has its own generator, which needs two packages:
+
+```bash
+pip install numpy manifold3d
+python3 camera-mount/generate_corner_housing.py
+```
