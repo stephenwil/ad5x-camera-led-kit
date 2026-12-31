@@ -28,21 +28,30 @@ Reference guide and hardware files for adding:
 A **2-pin JST-XH (2.54 mm) pigtail** is a short pre-wired white plastic 2-pin plug with bare red/black leads on the other end.
 
 - **Common trap:** Off-the-shelf pre-wired red/black JST-XH pigtails are frequently **reversed** relative to the AD5X/AD5M mainboard — plugging straight in often puts **black on `+24V`** and **red on `GND (-)`**.
-- **Source of truth:** Always check the white **`+` and `-` markings printed directly on the PCB silkscreen** beside the yellow `LED` socket. With the printer powered off, dry-fit the keyed white plug (it only fits one way) and trace which wire aligns with `+`.
+- **Seen in practice:** on a ready-made 1 m XH2.54 fan extension lead, the **black** wire measured `+24V` and the **red** wire was `-`.
+- **Source of truth: a multimeter reading at the free end of the lead** (steps below), not the wire colours. The `LED` socket's own `+`/`-` marks can be partly hidden under the black foam on the board. The `- +` printed just to the left belongs to the empty `Filter-FAN-OUT` position, not to `LED`.
+- The diagram above is schematic: on the board the two pins sit side by side, not one above the other.
 - **How to swap the pins (no crimper needed):**
   1. Flip the white JST-XH housing to the side with the **two small square windows** showing the metal crimp terminals.
   2. Use a needle, pin, or craft-knife tip to gently lift one small plastic retaining tab slightly upward.
   3. Pull the wire gently backward to slide the metal pin out, then repeat for the second pin.
   4. Swap their positions and push both pins back in until they click into place; tug lightly to confirm they are locked.
-- **No-depinning shortcut:** Alternatively, leave the plug pinned as-is and wire whichever lead aligns with the PCB `+` marking to the LED strip's `+24V` solder pad and the other lead to `GND (-)`.
-- **Verification & safety:**
-  - With a multimeter set to DC volts and the printer powered on, probing `+` (red) and `-` (black) should read **`+24.0 V`** (keep probe tips apart to avoid shorting the header).
+- **No-depinning shortcut:** Alternatively, leave the plug pinned as-is and wire whichever lead measures as `+` to the LED strip's `+24V` solder pad and the other lead to `GND (-)`.
+- **Check the voltage and polarity before joining the strip:**
+  1. Switch off and **unplug the printer from the mains**. There are mains parts behind the rear cover. Unplug the IFS cable, take out the cover's six cross-head screws and plug the lead into the yellow `LED` socket.
+  2. Route the lead to the front, tape its two bare ends apart, then refit the cover and the IFS cable.
+  3. Power on, let the printer finish starting up, then send `LED_ON`. Z-Mod sets the light to 50% at startup, and at 50% a meter can read about 12 V.
+  4. Measure DC volts across the two ends. **About `+24 V`** means the wire on the red probe is `+`. **About `-24 V`** means the wire on the black probe is `+`. Anything else: stop and find out why.
+  5. Label the `+` wire, then switch off and unplug again before soldering. Insulate each joint separately.
+- **If the strip stays dark:**
   - Plain 24V COB/SMD LED strips behave like diodes: reversed polarity simply leaves the strip dark. Power off the printer and flip the two leads.
 
 ### Cable Ordering & Routing Tips
 
 - Most generic 2-pin JST-XH pigtails are only **15–30 cm** long. Look for a **1 m pre-wired 2-pin JST-XH (2.54 mm)** cable, extend a short pigtail with ~80 cm of 22 AWG 2-core wire, or use a direct-fit **FlashForge AD5M/AD5X 24V LED bar** (ships with a ~72 cm lead and matched polarity).
-- **Frame routing path:** Mount the strip along the top front frame → route the lead down the **right front column** → along the **right metal beam** → through the **rear pass-through** into the mainboard bay behind the back cover.
+- **Where the strip goes:** on the flat **inside face of the top front beam**, near its lower edge, with the LEDs facing the bed. Keep it off the flat ribbon cable at the right-hand end, and check that the print head clears it in both front corners before sticking it down. FlashForge's own light bar uses a printed holder on top of the beam instead.
+- **Frame routing path:** strip → down inside the **right front column** → along the **right metal beam** → through the **rear pass-through** into the mainboard bay behind the back cover. FlashForge's [LED guide](https://wiki.flashforge.com/en/ad5x/Add-an-LED-Light-to-Your-AD5X) has photos of each step.
+- **Cutting a COB strip:** cut only on a marked line, across the middle of the copper pads, at the end without wires. Cover the cut end so the pads can't touch the metal beam.
 
 ### Firmware Control
 
@@ -50,6 +59,17 @@ A **2-pin JST-XH (2.54 mm) pigtail** is a short pre-wired white plastic 2-pin pl
   - `LED_ON` — turn light on
   - `LED_OFF` — turn light off
   - `LED S=50` — set brightness from `0` to `100`%
+  - The light comes on at 50% when the printer starts.
+- **On while printing, off when finished (Z-Mod):** add this to `mod_data/user.cfg` and restart Klipper. `START_PRINT` and `END_PRINT` call these two hooks. A cancelled print leaves the light on.
+  ```ini
+  [gcode_macro _USER_PREPARE_PRINT]
+  gcode:
+      LED_ON
+
+  [gcode_macro _USER_END_PRINT]
+  gcode:
+      LED_OFF
+  ```
 - **Stock firmware:** Turns on automatically at boot; toggleable over the network via Orca-Flashforge or Flash Maker.
 
 ---

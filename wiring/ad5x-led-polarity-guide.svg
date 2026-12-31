@@ -17,7 +17,7 @@
   <rect x="16" y="70" width="708" height="314" rx="10" fill="#181b22" stroke="#2c3240" stroke-width="1.2"/>
   <circle cx="38" cy="94" r="11" fill="#262c38" stroke="#374151" stroke-width="1"/>
   <text x="38" y="98" class="sans" fill="#f3f4f6" font-size="11" font-weight="700" text-anchor="middle">1</text>
-  <text x="58" y="98" class="sans" fill="#f3f4f6" font-size="14" font-weight="700">Match the PCB + / - Silkscreen (Don't Trust Pigtail Wire Colors)</text>
+  <text x="58" y="98" class="sans" fill="#f3f4f6" font-size="14" font-weight="700">Find + With a Multimeter (Don't Trust Pigtail Wire Colors)</text>
   <text x="30" y="118" class="sans" fill="#9ca3af" font-size="11.5">Generic pre-wired JST-XH pigtails are commonly reversed relative to the AD5X mainboard LED header.</text>
 
   <!-- Subbox 1A: BAD -->
@@ -53,7 +53,7 @@
 
   <!-- Subbox 1B: GOOD -->
   <rect x="376" y="130" width="334" height="196" rx="8" fill="#14291e" stroke="#22c55e" stroke-width="1.2"/>
-  <text x="388" y="149" class="sans" fill="#4ade80" font-size="11" font-weight="700">CORRECT — MATCHES PCB MARKINGS</text>
+  <text x="388" y="149" class="sans" fill="#4ade80" font-size="11" font-weight="700">CORRECT — RED ON +, BLACK ON -</text>
   <g transform="translate(382, 154)">
     <rect x="6" y="4" width="126" height="158" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
     <text x="16" y="22" class="mono" fill="#a7f3d0" font-size="10" font-weight="700">AD5X MAINBOARD</text>
@@ -85,8 +85,8 @@
   <!-- Warning callout -->
   <rect x="30" y="336" width="680" height="36" rx="7" fill="#2c2212" stroke="#f59e0b" stroke-width="1"/>
   <text x="42" y="352" class="sans" fill="#fbbf24" font-size="11.5" font-weight="700">Rule of thumb:</text>
-  <text x="130" y="352" class="sans" fill="#e5e7eb" font-size="11.5">With power off, dry-fit the keyed white plug into the yellow LED socket and trace which pin</text>
-  <text x="42" y="366" class="sans" fill="#e5e7eb" font-size="11.5">aligns with the PCB's + silkscreen. That lead is +24V DC regardless of its wire insulation color.</text>
+  <text x="130" y="352" class="sans" fill="#e5e7eb" font-size="11.5">Refit the cover, send LED_ON and measure the lead's free end. +24V means the red probe</text>
+  <text x="42" y="366" class="sans" fill="#e5e7eb" font-size="11.5">is on +; -24V means the black probe is. Pins are side by side on the board (drawn stacked here).</text>
 
   <!-- ==================== CARD 2 ==================== -->
   <rect x="16" y="396" width="708" height="206" rx="10" fill="#181b22" stroke="#2c3240" stroke-width="1.2"/>

@@ -196,10 +196,10 @@
     <div class="card">
       <div class="card-head">
         <span class="badge">1</span>
-        <span class="card-title">Match the PCB <span class="mono">+</span> / <span class="mono">-</span> Silkscreen (Don't Trust Pigtail Wire Colors)</span>
+        <span class="card-title">Find <span class="mono">+</span> With a Multimeter (Don't Trust Pigtail Wire Colors)</span>
       </div>
       <div class="sub">
-        Behind the rear cover on the AD5X mainboard, locate the <strong>yellow 2-pin JST-XH socket labeled <span class="mono">LED</span></strong> (directly above the white 4-pin <span class="mono">PLA FAN</span> socket). Check the <span class="mono">+</span> and <span class="mono">-</span> markings printed on the PCB next to it.
+        Behind the rear cover on the AD5X mainboard, locate the <strong>yellow 2-pin JST-XH socket labeled <span class="mono">LED</span></strong> (directly above the white 4-pin <span class="mono">PLA FAN</span> socket). Its <span class="mono">+</span>/<span class="mono">-</span> marks can be hidden under the black foam, and the <span class="mono">- +</span> to its left belongs to the empty <span class="mono">Filter-FAN-OUT</span> position. The pins sit side by side on the board (drawn stacked here).
       </div>
 
       <div class="two-col">
@@ -240,7 +240,7 @@
 
         <!-- CORRECT: Red on +, Black on - -->
         <div class="subbox good">
-          <div class="tag">CORRECT — MATCHES PCB MARKINGS</div>
+          <div class="tag">CORRECT — RED ON +, BLACK ON -</div>
           <svg viewBox="0 0 306 184" xmlns="http://www.w3.org/2000/svg">
             <rect x="8" y="10" width="128" height="164" rx="8" fill="#164e36" stroke="#2f855a" stroke-width="1.5"/>
             <text x="18" y="28" fill="#a7f3d0" font-size="10" font-weight="700" font-family="monospace">AD5X MAINBOARD</text>
@@ -275,7 +275,7 @@
       </div>
 
       <div class="note">
-        <strong>Always verify on your board:</strong> With the printer off, dry-fit the white plug into the yellow <span class="mono">LED</span> socket (the plastic key only lets it fit one way) and follow which wire lines up with the PCB's <strong><span class="mono">+</span></strong> silkscreen. That pin is <strong>+24V</strong> regardless of wire color.
+        <strong>Measure before you join the strip:</strong> Refit the rear cover with the lead plugged in and its bare ends taped apart. Power on, wait for startup to finish, send <span class="mono">LED_ON</span> and measure DC volts across the two ends. About <strong><span class="mono">+24 V</span></strong> means the wire on the red probe is <span class="mono">+</span>; about <strong><span class="mono">-24 V</span></strong> means the wire on the black probe is. Unplug from the mains before opening the cover or soldering.
       </div>
     </div>
 
@@ -416,7 +416,7 @@
         </div>
         <div class="step-pill">
           <strong>Frame Routing Path</strong>
-          <span>Mount strip along the top front frame → thread cable down the right front column → along the right metal beam → through the rear pass-through into the mainboard bay.</span>
+          <span>Stick the strip to the inside face of the top front beam → thread cable down inside the right front column → along the right metal beam → through the rear pass-through into the mainboard bay.</span>
         </div>
         <div class="step-pill">
           <strong>Z-Mod / Mainsail PWM Control</strong>
